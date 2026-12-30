@@ -1,28 +1,33 @@
 @echo off
-chcp 65001 >nul
+title ´óÑ§³É¼¨¹ÜÀíÏµÍ³ - Docker ÑİÊ¾
+chcp 936 >nul
 echo ================================================
-echo   å¤§å­¦æˆç»©ç®¡ç†ç³»ç»Ÿ - Docker ä¸€é”®å¯åŠ¨æ¼”ç¤º
+echo    ´óÑ§³É¼¨¹ÜÀíÏµÍ³  Docker Ò»¼üÆô¶¯
 echo ================================================
-echo æ­£åœ¨å¯åŠ¨ WSL ä¸å®¹å™¨ï¼Œè¯·ç¨ç­‰çº¦ 30 ç§’...
+echo.
+echo ÕıÔÚÆô¶¯ÈİÆ÷£¬ÇëÉÔµÈÔ¼ 30 Ãë...
 wsl -d Ubuntu -u root -- bash -lc "cd /mnt/d/score-management && docker compose up -d"
-if errorlevel 1 (
-  echo.
-  echo å¯åŠ¨å¤±è´¥ï¼šè¯·ç¡®è®¤å·²å®‰è£… WSL å’Œ Dockerï¼ˆåœ¨ Ubuntu é‡Œæ‰§è¡Œ docker --version æœ‰è¾“å‡ºï¼‰
-  pause
-  exit /b 1
-)
-echo ç­‰å¾…æœåŠ¡å°±ç»ª...
+if errorlevel 1 goto fail
 timeout /t 25 /nobreak >nul
 echo.
-echo æ­£åœ¨æ‰“å¼€æµè§ˆå™¨ï¼š http://localhost:8081
+echo ÕıÔÚ´ò¿ªä¯ÀÀÆ÷ http://localhost:8081
 start "" http://localhost:8081
 echo.
-echo æ¼”ç¤ºè´¦å·ï¼š
-echo   ç®¡ç†å‘˜ admin/admin123
-echo   æ•™å¸ˆ   teacher/teacher123
-echo   å­¦ç”Ÿ   student/student123
+echo ÑİÊ¾ÕËºÅ£º
+echo    ¹ÜÀíÔ±  admin   / admin123
+echo    ½ÌÊ¦    teacher / teacher123
+echo    Ñ§Éú    student / student123
 echo.
-echo åç«¯æ¥å£ï¼š http://localhost:8082
-echo æ•°æ®åº“ï¼š   localhost:3307  (root/123456)
+echo ºó¶Ë½Ó¿Ú http://localhost:8082
+echo Êı¾İ¿â   localhost:3307  root/123456
 echo.
 pause
+exit /b 0
+
+:fail
+echo.
+echo Æô¶¯Ê§°Ü£ºÇëÏÈÈ·ÈÏ WSL Óë Docker ¿ÉÓÃ
+echo ¿ÉÒÔÔÚ PowerShell ÀïÖ´ĞĞÏÂÃæÕâÌõ¼ì²é£º
+echo   wsl -d Ubuntu -u root -- docker version
+pause
+exit /b 1
