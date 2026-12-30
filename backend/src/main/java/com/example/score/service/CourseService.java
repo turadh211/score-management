@@ -1,8 +1,10 @@
 package com.example.score.service;
 
+import com.example.score.common.BizException;
 import com.example.score.entity.Course;
 import com.example.score.entity.User;
 import com.example.score.mapper.CourseMapper;
+import com.example.score.mapper.ScoreMapper;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -11,9 +13,11 @@ import java.util.List;
 public class CourseService {
 
     private final CourseMapper courseMapper;
+    private final ScoreMapper scoreMapper;
 
-    public CourseService(CourseMapper courseMapper) {
+    public CourseService(CourseMapper courseMapper, ScoreMapper scoreMapper) {
         this.courseMapper = courseMapper;
+        this.scoreMapper = scoreMapper;
     }
 
     public List<Course> listAll() {
@@ -38,5 +42,12 @@ public class CourseService {
 
     public void update(Course course) {
         courseMapper.updateById(course);
+    }
+
+    public void delete(Long courseId) {
+        if (!scoreMapper.selectByCourse(courseId).isEmpty()) {
+            throw new BizException("该课程下已有成绩记录，请先删除成绩");
+        }
+        courseMapper.deleteById(courseId);
     }
 }

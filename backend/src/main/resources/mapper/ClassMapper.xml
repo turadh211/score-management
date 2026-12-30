@@ -24,4 +24,12 @@
         </set>
         where class_id = #{classId}
     </update>
+
+    <delete id="deleteById">
+        delete from class where class_id = #{classId}
+    </delete>
+
+    <select id="countByMajor" resultType="long">
+        select count(*) from class where major_id = #{majorId}
+    </select>
 </mapper>

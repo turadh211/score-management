@@ -53,6 +53,10 @@
         select <include refid="cols"/> from sys_user where role = 'teacher' order by user_id
     </select>
 
+    <select id="countByClass" resultType="long">
+        select count(*) from sys_user where class_id = #{classId}
+    </select>
+
     <insert id="insert" parameterType="com.example.score.entity.User"
             useGeneratedKeys="true" keyProperty="userId">
         insert into sys_user (username, password, real_name, role, gender, phone, email,

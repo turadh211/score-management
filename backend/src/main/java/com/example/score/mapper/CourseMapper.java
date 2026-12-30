@@ -18,4 +18,6 @@ public interface CourseMapper {
     int insert(Course course);
 
     int updateById(Course course);
+
+    int deleteById(@Param("courseId") Long courseId);
 }

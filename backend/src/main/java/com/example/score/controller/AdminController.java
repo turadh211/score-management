@@ -56,9 +56,47 @@ public class AdminController {
         return Result.success(userService.listTeachers());
     }
 
+    @PostMapping("/teachers")
+    public Result<Void> addTeacher(@RequestBody User user) {
+        userService.addTeacher(user);
+        return Result.success(null);
+    }
+
+    @PutMapping("/teachers/{id}")
+    public Result<Void> updateTeacher(@PathVariable Long id, @RequestBody User user) {
+        user.setUserId(id);
+        userService.updateTeacher(user);
+        return Result.success(null);
+    }
+
+    @DeleteMapping("/teachers/{id}")
+    public Result<Void> deleteTeacher(@PathVariable Long id) {
+        userService.deleteTeacher(id);
+        return Result.success(null);
+    }
+
     @GetMapping("/majors")
     public Result<List<Major>> majors() {
         return Result.success(majorService.list());
+    }
+
+    @PostMapping("/majors")
+    public Result<Void> addMajor(@RequestBody Major major) {
+        majorService.add(major);
+        return Result.success(null);
+    }
+
+    @PutMapping("/majors/{id}")
+    public Result<Void> updateMajor(@PathVariable Long id, @RequestBody Major major) {
+        major.setMajorId(id);
+        majorService.update(major);
+        return Result.success(null);
+    }
+
+    @DeleteMapping("/majors/{id}")
+    public Result<Void> deleteMajor(@PathVariable Long id) {
+        majorService.delete(id);
+        return Result.success(null);
     }
 
     @GetMapping("/classes")
@@ -66,8 +104,46 @@ public class AdminController {
         return Result.success(classService.list());
     }
 
+    @PostMapping("/classes")
+    public Result<Void> addClass(@RequestBody Clazz clazz) {
+        classService.add(clazz);
+        return Result.success(null);
+    }
+
+    @PutMapping("/classes/{id}")
+    public Result<Void> updateClass(@PathVariable Long id, @RequestBody Clazz clazz) {
+        clazz.setClassId(id);
+        classService.update(clazz);
+        return Result.success(null);
+    }
+
+    @DeleteMapping("/classes/{id}")
+    public Result<Void> deleteClass(@PathVariable Long id) {
+        classService.delete(id);
+        return Result.success(null);
+    }
+
     @GetMapping("/courses")
     public Result<List<Course>> courses() {
         return Result.success(courseService.listAll());
+    }
+
+    @PostMapping("/courses")
+    public Result<Void> addCourse(@RequestBody Course course) {
+        courseService.add(course);
+        return Result.success(null);
+    }
+
+    @PutMapping("/courses/{id}")
+    public Result<Void> updateCourse(@PathVariable Long id, @RequestBody Course course) {
+        course.setCourseId(id);
+        courseService.update(course);
+        return Result.success(null);
+    }
+
+    @DeleteMapping("/courses/{id}")
+    public Result<Void> deleteCourse(@PathVariable Long id) {
+        courseService.delete(id);
+        return Result.success(null);
     }
 }

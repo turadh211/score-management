@@ -22,4 +22,8 @@
         </set>
         where major_id = #{majorId}
     </update>
+
+    <delete id="deleteById">
+        delete from major where major_id = #{majorId}
+    </delete>
 </mapper>

@@ -18,6 +18,8 @@ public interface UserMapper {
 
     List<User> selectTeacherList();
 
+    long countByClass(@Param("classId") Long classId);
+
     int insert(User user);
 
     int updateById(User user);
