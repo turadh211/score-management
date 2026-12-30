@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.score.mapper.UserMapper">
+
+    <resultMap id="userMap" type="com.example.score.entity.User">
+        <id column="user_id" property="userId"/>
+        <result column="username" property="username"/>
+        <result column="password" property="password"/>
+        <result column="real_name" property="realName"/>
+        <result column="role" property="role"/>
+        <result column="gender" property="gender"/>
+        <result column="phone" property="phone"/>
+        <result column="email" property="email"/>
+        <result column="major_id" property="majorId"/>
+        <result column="class_id" property="classId"/>
+        <result column="status" property="status"/>
+        <result column="create_time" property="createTime"/>
+    </resultMap>
+
+    <sql id="cols">
+        user_id, username, password, real_name, role, gender, phone, email,
+        major_id, class_id, status, create_time
+    </sql>
+
+    <select id="selectByUsername" resultMap="userMap">
+        select <include refid="cols"/> from sys_user where username = #{username}
+    </select>
+
+    <select id="selectById" resultMap="userMap">
+        select <include refid="cols"/> from sys_user where user_id = #{userId}
+    </select>
+
+    <select id="countStudents" resultType="long">
+        select count(*) from sys_user
+        where role = 'student'
+        <if test="realName != null and realName != ''">
+            and real_name like concat('%', #{realName}, '%')
+        </if>
+    </select>
+
+    <select id="selectStudentPage" resultMap="userMap">
+        select <include refid="cols"/> from sys_user
+        where role = 'student'
+        <if test="realName != null and realName != ''">
+            and real_name like concat('%', #{realName}, '%')
+        </if>
+        order by user_id
+        limit #{offset}, #{size}
+    </select>
+
+    <select id="selectTeacherList" resultMap="userMap">
+        select <include refid="cols"/> from sys_user where role = 'teacher' order by user_id
+    </select>
+
+    <insert id="insert" parameterType="com.example.score.entity.User"
+            useGeneratedKeys="true" keyProperty="userId">
+        insert into sys_user (username, password, real_name, role, gender, phone, email,
+                              major_id, class_id, status, create_time)
+        values (#{username}, #{password}, #{realName}, #{role}, #{gender}, #{phone}, #{email},
+                #{majorId}, #{classId}, #{status}, now())
+    </insert>
+
+    <update id="updateById" parameterType="com.example.score.entity.User">
+        update sys_user
+        <set>
+            <if test="username != null">username = #{username},</if>
+            <if test="password != null">password = #{password},</if>
+            <if test="realName != null">real_name = #{realName},</if>
+            <if test="role != null">role = #{role},</if>
+            <if test="gender != null">gender = #{gender},</if>
+            <if test="phone != null">phone = #{phone},</if>
+            <if test="email != null">email = #{email},</if>
+            <if test="majorId != null">major_id = #{majorId},</if>
+            <if test="classId != null">class_id = #{classId},</if>
+            <if test="status != null">status = #{status},</if>
+        </set>
+        where user_id = #{userId}
+    </update>
+
+    <delete id="deleteById">
+        delete from sys_user where user_id = #{userId}
+    </delete>
+</mapper>

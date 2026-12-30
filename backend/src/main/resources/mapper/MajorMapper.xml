@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.score.mapper.MajorMapper">
+
+    <select id="selectAll" resultType="com.example.score.entity.Major">
+        select major_id, major_name, college, create_time
+        from major order by major_id
+    </select>
+
+    <insert id="insert" parameterType="com.example.score.entity.Major"
+            useGeneratedKeys="true" keyProperty="majorId">
+        insert into major (major_name, college, create_time)
+        values (#{majorName}, #{college}, now())
+    </insert>
+
+    <update id="updateById" parameterType="com.example.score.entity.Major">
+        update major
+        <set>
+            <if test="majorName != null">major_name = #{majorName},</if>
+            <if test="college != null">college = #{college},</if>
+        </set>
+        where major_id = #{majorId}
+    </update>
+</mapper>

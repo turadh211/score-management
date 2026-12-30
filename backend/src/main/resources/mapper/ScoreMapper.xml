@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.score.mapper.ScoreMapper">
+
+    <resultMap id="scoreMap" type="com.example.score.entity.Score">
+        <id column="score_id" property="scoreId"/>
+        <result column="student_id" property="studentId"/>
+        <result column="course_id" property="courseId"/>
+        <result column="usual_score" property="usualScore"/>
+        <result column="exam_score" property="examScore"/>
+        <result column="total_score" property="totalScore"/>
+        <result column="grade" property="grade"/>
+        <result column="remark" property="remark"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+        <result column="course_name" property="courseName"/>
+        <result column="student_name" property="studentName"/>
+    </resultMap>
+
+    <select id="selectByStudent" resultMap="scoreMap">
+        select s.*, c.course_name, c.credit
+        from score s
+        join course c on c.course_id = s.course_id
+        where s.student_id = #{studentId}
+        order by s.score_id
+    </select>
+
+    <select id="selectByCourse" resultMap="scoreMap">
+        select s.*, u.real_name as student_name
+        from score s
+        join sys_user u on u.user_id = s.student_id
+        where s.course_id = #{courseId}
+        order by s.score_id
+    </select>
+
+    <select id="selectByStudentCourse" resultMap="scoreMap">
+        select * from score
+        where student_id = #{studentId} and course_id = #{courseId}
+    </select>
+
+    <insert id="insert" parameterType="com.example.score.entity.Score"
+            useGeneratedKeys="true" keyProperty="scoreId">
+        insert into score (student_id, course_id, usual_score, exam_score,
+                          total_score, grade, remark, create_time, update_time)
+        values (#{studentId}, #{courseId}, #{usualScore}, #{examScore},
+                #{totalScore}, #{grade}, #{remark}, now(), now())
+    </insert>
+
+    <update id="updateById" parameterType="com.example.score.entity.Score">
+        update score
+        set usual_score = #{usualScore},
+            exam_score = #{examScore},
+            total_score = #{totalScore},
+            grade = #{grade},
+            remark = #{remark},
+            update_time = now()
+        where score_id = #{scoreId}
+    </update>
+
+    <select id="selectCourseStats" resultType="java.util.Map">
+        select count(*) as total_count,
+               round(avg(total_score), 1) as avg_score,
+               max(total_score) as max_score,
+               min(total_score) as min_score,
+               sum(case when total_score &lt; 60 then 1 else 0 end) as fail_count,
+               round(sum(case when total_score &lt; 60 then 1 else 0 end) / count(*) * 100, 1) as fail_rate
+        from score where course_id = #{courseId}
+    </select>
+</mapper>
