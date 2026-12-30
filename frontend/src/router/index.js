@@ -9,6 +9,7 @@ const routes = [
     children: [
       { path: 'home', component: () => import('../views/Home.vue') },
       { path: 'admin/students', component: () => import('../views/admin/StudentManage.vue') },
+      { path: 'admin/base', component: () => import('../views/admin/BaseData.vue') },
       { path: 'teacher/scores', component: () => import('../views/teacher/TeacherScores.vue') },
       { path: 'student/scores', component: () => import('../views/student/MyScores.vue') }
     ]

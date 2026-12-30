@@ -5,6 +5,7 @@
       <el-menu :default-active="$route.path" router mode="horizontal" class="top-menu">
         <el-menu-item index="/home">首页</el-menu-item>
         <el-menu-item v-if="role === 'admin'" index="/admin/students">学生管理</el-menu-item>
+        <el-menu-item v-if="role === 'admin'" index="/admin/base">基础数据</el-menu-item>
         <el-menu-item v-if="role === 'teacher'" index="/teacher/scores">成绩录入</el-menu-item>
         <el-menu-item v-if="role === 'student'" index="/student/scores">我的成绩</el-menu-item>
       </el-menu>
