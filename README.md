@@ -51,6 +51,7 @@ docker compose up -d --build
 
 - 系统首页：http://localhost:8081
 - 后端接口：http://localhost:8082/api
+- 健康检查：http://localhost:8082/api/health（app 与 db 都为 ok 表示容器和数据库正常）
 - 数据库：localhost:3307，用户 root，密码 123456，库名 score_db
 
 查看状态与日志：

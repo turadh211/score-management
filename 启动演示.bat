@@ -9,16 +9,16 @@ echo 正在启动容器，请稍等约 30 秒...
 wsl -d Ubuntu -u root -- bash -lc "cd /mnt/d/score-management && docker compose up -d"
 if errorlevel 1 goto fail
 echo.
-echo 正在等待服务就绪（最多 90 秒），就绪后自动打开浏览器...
+echo 正在等待服务就绪（最多 120 秒），就绪后自动打开浏览器...
 set n=0
 :wait
 set /a n+=1
-curl -s -o nul http://localhost:8081 >nul 2>&1
+curl -sf -o nul http://localhost:8081 >nul 2>&1
 if errorlevel 1 goto next
-curl -s -o nul http://localhost:8082/api/auth/login >nul 2>&1
+curl -sf -o nul http://localhost:8082/api/health >nul 2>&1
 if not errorlevel 1 goto ready
 :next
-if %n% geq 45 goto ready
+if %n% geq 60 goto ready
 timeout /t 2 /nobreak >nul
 goto wait
 :ready
@@ -32,6 +32,7 @@ echo    教师    teacher / teacher123
 echo    学生    student / student123
 echo.
 echo 后端接口 http://localhost:8082
+echo 健康检查 http://localhost:8082/api/health
 echo 数据库   localhost:3307  root/123456
 echo.
 pause
