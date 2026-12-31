@@ -8,9 +8,22 @@ echo.
 echo 正在启动容器，请稍等约 30 秒...
 wsl -d Ubuntu -u root -- bash -lc "cd /mnt/d/score-management && docker compose up -d"
 if errorlevel 1 goto fail
-timeout /t 25 /nobreak >nul
 echo.
-echo 正在打开浏览器 http://localhost:8081
+echo 正在等待服务就绪（最多 90 秒），就绪后自动打开浏览器...
+set n=0
+:wait
+set /a n+=1
+curl -s -o nul http://localhost:8081 >nul 2>&1
+if errorlevel 1 goto next
+curl -s -o nul http://localhost:8082/api/auth/login >nul 2>&1
+if not errorlevel 1 goto ready
+:next
+if %n% geq 45 goto ready
+timeout /t 2 /nobreak >nul
+goto wait
+:ready
+echo.
+echo 服务已就绪，正在打开浏览器 http://localhost:8081
 start "" http://localhost:8081
 echo.
 echo 演示账号：
